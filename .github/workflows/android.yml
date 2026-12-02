@@ -31,7 +31,6 @@ jobs:
   with:
     cmdline-tools-version: 'latest'
     packages: 'platforms;android-35,build-tools;35.0.0'
-
       - name: Build APK
         run: gradle assembleDebug
 
