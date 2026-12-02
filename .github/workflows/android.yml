@@ -3,6 +3,7 @@ name: Build Hello World APK
 
 on:
   workflow_dispatch:
+
   push:
     branches:
       - main
@@ -12,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -27,15 +28,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Setup Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    packages: 'platforms;android-35,build-tools;35.0.0'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35,build-tools;35.0.0'
 
-- name: Verify Android SDK
-  run: |
-    echo "ANDROID_HOME=$ANDROID_HOME"
-    sdkmanager --list_installed
-      - name: Build Debug APK
+      - name: Build APK
         run: gradle assembleDebug
 
       - name: Upload APK
